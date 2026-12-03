@@ -3219,3 +3219,83 @@ input, select, textarea {
 			}
 
 	}
+
+/* Custom layer layout overide */
+#header {
+    position: relative !important; /* was "fixed" before, taking it off the side */
+    width: 100% !important; /* full width now, not just 35% */
+    height: auto !important;
+    padding: 2em !important;
+    text-align: left !important;
+    display: block !important;
+}
+
+/* this makes the pic and text sit side by side instead of stacked */
+#header .inner {
+    display: flex !important;
+    align-items: center !important; /* centers them vertically next to each other */
+    gap: 2em !important; /* space between pic and text */
+    text-align: left !important;
+    margin: 0 !important;
+}
+
+/* turning the circle avatar into a square */
+#header .image.avatar {
+    border-radius: 8px !important; /* small rounded corners instead of a full circle */
+    width: 140px !important;
+    height: 140px !important;
+    flex-shrink: 0 !important; /* keeps it from getting squished by the text */
+    margin: 0 !important;
+}
+#header .image.avatar img {
+    border-radius: 8px !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; /* keeps the photo from stretching weird */
+}
+
+/* left-aligning the text since it's no longer centered in a sidebar */
+#header h1, #header p, #header ul {
+    text-align: left !important;
+}
+
+/* since the header isn't a fixed sidebar anymore, the main content doesn't need to be pushed over */
+#main {
+    margin-left: 0 !important;
+    width: 100% !important;
+}
+
+/* top row: photo beside name + intro paragraph only */
+#header .header-top {
+    display: flex;
+    flex-direction: column;
+}
+/* everything else goes below, full width */
+#header .header-bottom {
+    margin-top: 2em;
+    width: 100%;
+}
+
+/* custom background gradient: orange -> yellow -> light blue */
+#header {
+    background-image: linear-gradient(135deg, #ff8c42, #ffd93d, #a8d8ff) !important;
+    background-color: transparent !important;
+}
+
+/* nav buttons stretched edge to edge, evenly spaced */
+.site-nav {
+    display: flex;
+    width: 100%;
+    gap: 0;
+    margin-bottom: 1.5em;
+}
+.site-nav .button {
+    flex: 1;
+    min-width: 0;
+    border-radius: 0;
+    margin: 0;
+    border-right-width: 0;
+}
+.site-nav .button:last-child {
+    border-right-width: 3px;
+}
