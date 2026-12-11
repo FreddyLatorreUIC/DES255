@@ -1,36 +1,197 @@
 <!DOCTYPE HTML>
 <html>
 	<head>
-		<title>Iteration 2 - Freddy Latorre</title>
+		<title>Generative Images - Freddy Latorre</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<link rel="stylesheet" href="assets/css/main.css?v=5" />
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.4/p5.min.js"></script>
 	</head>
 	<body class="is-preload">
 
-		<header id="header">
-			<nav class="site-nav">
-				<a href="index.html" class="button small">Home</a>
-				<a href="iteration1.html" class="button small">Iteration 1</a>
-				<a href="iteration2.html" class="button small">Iteration 2</a>
-				<a href="iteration3.html" class="button small">Iteration 3</a>
-				<a href="generative.html" class="button small">Generative Images</a>
-			</nav>
-		</header>
+		<!-- Header -->
+			<header id="header">
+				<nav class="site-nav">
+					<a href="index.html" class="button small">Home</a>
+					<a href="iteration1.html" class="button small">Iteration 1</a>
+					<a href="iteration2.html" class="button small">Iteration 2</a>
+					<a href="iteration3.html" class="button small">Iteration 3</a>
+					<a href="generative.html" class="button small">Generative Images</a>
+				</nav>
+			</header>
 
-		<div id="main">
-			<section id="one">
-				<h2>Iteration 2</h2>
-				<p>Content coming soon.</p>
-			</section>
-		</div>
+		<!-- Gen page (own wrapper, NOT #main) -->
+			<div class="gen-page">
+				<div class="gen-text">
+					<h2>Generative Emotion Patterns</h2>
+					<p>This project is three generative drawings built from one hand-drawn loop mark. They follow an emotion arc: <strong>Happy</strong>, then <strong>Content</strong>, then <strong>Free</strong>. Everything is controlled from the keyboard and the mouse.</p>
+					<h3>Before you start</h3>
+					<p>Click once on the canvas so it can receive key presses. Letters work in upper or lower case. The text at the bottom of the canvas shows the current settings.</p>
+					<h3>What you're looking at</h3>
+					<ul>
+						<li><strong>Happy</strong> is a burst. Loops sit on rings around a sun-like center, getting bigger and fuller toward the edge, with spark strokes, specks and happiness words.</li>
+						<li><strong>Content</strong> is a calm cross. Six swirling arms of evenly spaced loops run out from the center, with small dots and content words that follow the curves of the swirls.</li>
+						<li><strong>Free</strong> is a scatter. Loops are spread out with space between them, opening up and fading lighter toward the edges, with words that slowly turn and a light sprinkle of dots.</li>
+					</ul>
+				</div>
+				<div class="gen-canvas" id="gen-canvas-wrap"></div>
+			</div>
 
-		<script src="assets/js/jquery.min.js"></script>
-		<script src="assets/js/jquery.poptrox.min.js"></script>
-		<script src="assets/js/browser.min.js"></script>
-		<script src="assets/js/breakpoints.min.js"></script>
-		<script src="assets/js/util.js"></script>
-		<script src="assets/js/main.js"></script>
+		<!-- Controls guide -->
+			<div class="gen-guide">
+				<h2>Controls Guide</h2>
+
+				<h3>Choosing what to see</h3>
+				<ul>
+					<li><strong>1, 2, 3:</strong> show Happy, Content or Free on its own.</li>
+					<li><strong>A:</strong> show all three side by side.</li>
+					<li><strong>Left and right arrow keys:</strong> step to the previous or next pattern, with the same fade.</li>
+				</ul>
+
+				<h3>Making a new version</h3>
+				<ul>
+					<li><strong>Space (or G):</strong> generate a brand-new random version. Its seed number shows on screen.</li>
+					<li><strong>R:</strong> go to the next seed (1, 2, 3 and so on). Each seed always gives the same picture, so you can return to one you liked.</li>
+				</ul>
+
+				<h3>Changing the pattern</h3>
+				<p>Each of these keys steps through three levels and loops back to the first.</p>
+				<ul>
+					<li><strong>D, Density:</strong> fewer, normal or more loops.</li>
+					<li><strong>J, Jitter:</strong> how loose and wobbly the placement is. In Free it also changes the size range of the loops.</li>
+					<li><strong>O, Openness:</strong> closed loops, then loops that open into arcs.</li>
+					<li><strong>W, Swirl:</strong> how far Content's arms curl as they travel outward. Only Content changes.</li>
+					<li><strong>N, Randomness:</strong> 0 is the plain, tidy pattern. 1 is organic and 2 is wilder.</li>
+					<li><strong>V, Ovals:</strong> 0 makes every loop a perfect circle. Higher levels let loops range from circles to stretched ovals.</li>
+				</ul>
+
+				<h3>Extras and looks</h3>
+				<ul>
+					<li><strong>E:</strong> sparks, specks and dots. In Happy it adds spark strokes and tiny specks. In Content and Free it adds the dots. Levels: none, normal, lots.</li>
+					<li><strong>L:</strong> words. Cycles none, some and lots in all three patterns, and the words are placed again each time.</li>
+					<li><strong>C:</strong> color on or off. Orange for Happy, yellow for Content, light blue for Free. The hue gets stronger the farther from the center. Off gives the grayscale pencil version.</li>
+					<li><strong>P:</strong> spheres on or off. On gives shaded balls lit from the upper left. Off gives the flat hand-drawn loops.</li>
+					<li><strong>U:</strong> Happy's center. Switch between the sketched sun and the original stack of rings.</li>
+				</ul>
+
+				<h3>Rotation</h3>
+				<ul>
+					<li><strong>T:</strong> start or stop the rotation. It starts stopped.</li>
+					<li><strong>Y:</strong> reverse the direction.</li>
+					<li><strong>X:</strong> reset the rotation to where it began.</li>
+					<li><strong>B:</strong> in Happy and Free, rows turn at different speeds, or the whole pattern turns together.</li>
+					<li><strong>K:</strong> change how different the row speeds are (Happy and Free).</li>
+					<li><strong>[ and ]:</strong> slower and faster. Speed steps are quarter, half, normal, double and four times.</li>
+					<li><strong>0:</strong> back to the starting speed.</li>
+				</ul>
+				<p>In Free, the words also turn slowly on their own while riding around with the rest of the shapes.</p>
+
+				<h3>Mouse</h3>
+				<ul>
+					<li><strong>Move the mouse over the shapes:</strong> the loops are pushed away, then slowly settle back. In Free they drift more freely, and in Content they snap back.</li>
+					<li><strong>H:</strong> turn the mouse push on or off.</li>
+					<li>The words and spark strokes don't move when the mouse touches them.</li>
+				</ul>
+
+				<h3>Saving</h3>
+				<ul>
+					<li><strong>S:</strong> save a PNG with no captions or borders. The file name records the pattern, seed and settings, so you can recreate it later.</li>
+				</ul>
+
+				<h3>Quick key list</h3>
+				<ul>
+					<li><strong>1 2 3, A, arrows:</strong> choose the view</li>
+					<li><strong>Space, G, R:</strong> new version, next seed</li>
+					<li><strong>D J O W N V:</strong> loop pattern dials</li>
+					<li><strong>E L:</strong> extras and words</li>
+					<li><strong>C P U:</strong> color, spheres, Happy's center</li>
+					<li><strong>T Y X B K:</strong> rotation</li>
+					<li><strong>[ ] 0:</strong> speed</li>
+					<li><strong>H:</strong> mouse push</li>
+					<li><strong>S:</strong> save PNG</li>
+				</ul>
+
+				<h3>Tips</h3>
+				<ul>
+					<li>Change one dial at a time to see what each key does.</li>
+					<li>Turn on rotation with <strong>T</strong>, then try <strong>B</strong> and <strong>K</strong> to see the rows separate.</li>
+					<li>Press <strong>C</strong> and <strong>P</strong> to compare the flat grayscale look with the full color and shading.</li>
+					<li>When you find a version you like, press <strong>S</strong>. The file name keeps the seed, so you can get the same picture back.</li>
+				</ul>
+			</div>
+
+		<!-- Process -->
+			<div class="gen-process">
+				<h2>Process</h2>
+
+				<h3>1. Research</h3>
+				<p>From everything I had gathered, Happy kept showing up as an outward burst, energetic and contagious and hard to hold in, while Content came across as settled, grounded and simply "enough," and Free read as a kind of release, open and weightless and unbound. Those three ideas ended up setting each pattern's structure, motion, color and wording, and the work I did in the Iteration 1 Riso poster set the typography, which then carried straight into the generative work.</p>
+
+				<h3>2. Sketching one mark in three arrangements</h3>
+				<p>From there I turned the research into pencil sketches, all built around a single hand-drawn loop, and on a folded sheet the three panels sit side by side. Happy has rings of loops around a scribbled center, growing looser as they move toward the edge, with long rays reaching out like a sun. Content has six arms with the loops lined up in calm lanes. Free is a scatter around a dark center, with loops drifting off, opening into arcs and getting lighter the farther they go.</p>
+				<div class="process-row">
+					<figure class="process-figure">
+						<img src="images/process/sketch-happy.jpg" alt="Pencil sketch of Happy: rings of loops around a scribbled center with long rays" />
+						<figcaption>Happy</figcaption>
+					</figure>
+					<figure class="process-figure">
+						<img src="images/process/sketch-content.jpg" alt="Pencil sketch of Content: six arms of evenly lined-up loops" />
+						<figcaption>Content</figcaption>
+					</figure>
+					<figure class="process-figure">
+						<img src="images/process/sketch-free.jpg" alt="Pencil sketch of Free: loops scattered around a dark center" />
+						<figcaption>Free</figcaption>
+					</figure>
+				</div>
+				<figure class="process-figure">
+					<img src="images/process/sketch-sheet.jpg" alt="Folded sheet with three pencil sketches side by side: Happy, Content and Free" />
+					<figcaption>The folded sheet with all three panels side by side.</figcaption>
+				</figure>
+
+				<h3>3. First code version</h3>
+				<p>The sketches then became three gray 800&times;800 p5.js panels, and that is what the seed 2 screenshot shows. I made the loop a wobbly spiral line instead of a perfect circle, mostly so it would read as pencil and not as something stamped out by a computer, and I gave it a seed number so that every picture could be repeated exactly.</p>
+				<figure class="process-figure">
+					<img src="images/process/first-code-seed2.png" alt="First code version, seed 2: three gray p5.js panels for Happy, Content and Free" />
+					<figcaption>First code version, seed 2.</figcaption>
+				</figure>
+
+				<h3>4. Keyboard dials for exploring</h3>
+				<p>Next I added keyboard dials for density, jitter, openness, swirl, randomness and how oval the loops are. Each one changes only one thing at a time, so I can compare versions without wondering which adjustment caused what. A save key exports a clean PNG with the settings written into its file name.</p>
+
+				<h3>5. Motion and interaction</h3>
+				<p>After that came motion. The patterns rotate slowly, with the rows turning at different speeds in Happy and Free, and that echoes how the emotions themselves move. I also added speed controls, fades between the patterns and a mouse push, and each pattern answers the mouse in its own way: Happy's outer rows loosen up, Content snaps back, and Free drifts the most freely.</p>
+
+				<h3>6. Bringing the research into each pattern</h3>
+				<p>This was where the research really started showing up on the screen.</p>
+				<p><strong>Happy</strong> gained spark strokes, tiny specks and a sketched sun center, just like the drawing, and happiness words from the research now replace some of the loops. They are set in MuseoModerno Black, the heavy rounded face of "CAN'T HOLD IT IN!" on the poster.</p>
+				<p><strong>Content</strong> gained two extra swirls and small dots that grow closer to the swirls. Calm words from the research follow the curves of the arms and never sit on the shapes, and they are set in Outfit, a web stand-in for the poster's Apertura and its "This is enough..." line.</p>
+				<p><strong>Free</strong> gained a sparse sprinkle of dots and words such as unbound, weightless and release. Each word is in a different airy font, in the spirit of the poster's thin sans and italic serif for "Release" and "Let go...," and each one turns slowly while riding along with the rest of the shapes.</p>
+
+				<h3>7. Volume and color</h3>
+				<p>I then made the loops rounder and shaded them like spheres, lit from the upper left. For color I followed the Riso swatch research from the final iteration: orange for Happy, yellow for Content and light blue for Free, which together make up the same orange to yellow to aqua spectrum. Shapes near the center stay dark and muted while the hue grows stronger toward the edges, and each image also gets a light wash of its own color as the background.</p>
+
+				<h3>8. Testing and a controls guide</h3>
+				<p>Finally, I tested everything. I checked the sketch across several p5 versions, cleaned out the editor errors, and made sure that words and dots never overlap the shapes. I also wrote a plain-text controls guide for the Generative Image Canvas in this webpage as you can see above.</p>
+
+				<h3>Final images</h3>
+				<p>The final images I turned in.</p>
+				<div class="process-row">
+					<figure class="process-figure">
+						<img src="images/process/final-happy-seed17.png" alt="Final Happy image, seed 17: orange burst of shaded loops, rays and happiness words" />
+						<figcaption>Happy, seed 17</figcaption>
+					</figure>
+					<figure class="process-figure">
+						<img src="images/process/final-content-seed25.png" alt="Final Content image, seed 25: yellow swirls of shaded loops, dots and calm words" />
+						<figcaption>Content, seed 25</figcaption>
+					</figure>
+					<figure class="process-figure">
+						<img src="images/process/final-free-seed25.png" alt="Final Free image, seed 25: light blue scattered loops with turning words" />
+						<figcaption>Free, seed 25</figcaption>
+					</figure>
+				</div>
+			</div>
+
+		<script src="assets/js/generative-sketch.js"></script>
 
 	</body>
 </html>

@@ -3254,7 +3254,7 @@ input, select, textarea {
     object-fit: cover !important; /* keeps the photo from stretching weird */
 }
 
-/* left-aligning the text since it's no longer centered in a sidebar */
+/* left-aligned text */
 #header h1, #header p, #header ul {
     text-align: left !important;
 }
@@ -3276,13 +3276,13 @@ input, select, textarea {
     width: 100%;
 }
 
-/* custom background gradient: orange -> yellow -> light blue */
+/* BG gradient: orange, yellow, and light blue */
 #header {
     background-image: linear-gradient(135deg, #ff8c42, #ffd93d, #a8d8ff) !important;
     background-color: transparent !important;
 }
 
-/* nav buttons stretched edge to edge, evenly spaced */
+/* Top Nav Buttons */
 .site-nav {
     display: flex;
     width: 100%;
@@ -3298,4 +3298,182 @@ input, select, textarea {
 }
 .site-nav .button:last-child {
     border-right-width: 3px;
+}
+
+/* Gen Image Tab*/
+.gen-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 560px 2em; /* text | canvas | empty space on the right */
+    gap: 3em;
+    align-items: start;
+    padding: 3em 0 3em 4em;
+}
+.gen-text {
+    min-width: 0;
+}
+.gen-canvas canvas {
+    width: 100% !important; /* p5 sets a fixed pixel size inline, this overrides it */
+    height: auto !important;
+    display: block;
+}
+
+/* Controls guide under the canvas */
+.gen-guide {
+    padding: 0 4em 2em 4em;
+    column-count: 2; /* two columns of text */
+    column-gap: 4em;
+}
+.gen-page + .gen-guide {
+    border-top: solid 2px #efefef; /* line between the canvas area and the guide */
+    padding-top: 3em;
+}
+.gen-guide h2 {
+    column-span: all; /* heading stretches across both columns */
+}
+.gen-guide h3 {
+    break-after: avoid; /* keeps a heading from getting stranded at the bottom of a column */
+}
+
+/* Process section at the bottom of the gen page */
+.gen-process {
+    padding: 3em 4em;
+    max-width: 62em; /* keeps the paragraphs a comfortable reading width */
+    border-top: solid 2px #efefef;
+}
+.gen-process h3 {
+    margin-top: 2em;
+}
+.process-figure {
+    margin: 1.5em 0 2em 0;
+}
+.process-figure img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.35em;
+}
+.process-figure figcaption {
+    font-size: 0.8em;
+    line-height: 1.5em;
+    margin-top: 0.5em;
+}
+/* three images side by side */
+.process-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1em;
+    align-items: start;
+}
+
+/* on small screens, stack everything in one column */
+@media screen and (max-width: 980px) {
+    .gen-page {
+        grid-template-columns: 1fr;
+        padding: 2em;
+    }
+    .gen-guide {
+        column-count: 1;
+        padding: 2em;
+    }
+    .gen-process {
+        padding: 2em;
+    }
+    .process-row {
+        grid-template-columns: 1fr;
+    }
+}
+/* Home page */
+.home-emotion {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 600px 2em;
+    gap: 3em;
+    align-items: center;
+    padding: 3em 0 3em 4em;
+}
+.home-emotion-text {
+    min-width: 0;
+}
+.home-emotion-image img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 0.35em;
+}
+
+.home-emotion + #main {
+    padding-top: 2em;
+}
+
+@media screen and (max-width: 980px) {
+    .home-emotion {
+        grid-template-columns: 1fr;
+        padding: 2em;
+    }
+}
+
+/* Home page: vocabulary section */
+.home-vocab {
+    padding: 3em 4em;
+    border-top: solid 2px #efefef;
+}
+.vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2em 3em;
+    align-items: start;
+}
+/* colored top line on each column, matching the header gradient */
+.vocab-group {
+    border-top: solid 4px #efefef;
+    padding-top: 1em;
+}
+.vocab-happy { border-top-color: #ff8c42; }
+.vocab-content { border-top-color: #ffd93d; }
+.vocab-free { border-top-color: #a8d8ff; }
+.vocab-group h3 {
+    margin-bottom: 1em;
+}
+.vocab-term {
+    margin-bottom: 1.5em;
+}
+.vocab-term h4 {
+    margin-bottom: 0.25em;
+}
+.vocab-term p {
+    font-size: 0.8em;
+    line-height: 1.5em;
+    margin: 0;
+}
+/* on small screens, stack the three columns */
+@media screen and (max-width: 980px) {
+    .home-vocab { padding: 2em; }
+    .vocab-grid { grid-template-columns: 1fr; }
+}
+/* Home page: six visuals section*/
+.home-visuals {
+    padding: 3em 4em;
+    border-top: solid 2px #efefef;
+}
+.visuals-frame {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    aspect-ratio: 13 / 10;
+}
+.visuals-frame img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 76.9%;
+    height: 130%;
+    object-fit: contain;
+    transform: translate(-50%, -50%) rotate(90deg);
+}
+@media screen and (max-width: 980px) {
+    .home-visuals { padding: 2em; }
+}
+/* the research sections now start right after the vocabulary section */
+#main {
+    padding-top: 3em !important;
 }
