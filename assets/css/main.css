@@ -3477,3 +3477,38 @@ input, select, textarea {
 #main {
     padding-top: 3em !important;
 }
+
+/* Visual References page: space above each emotion group */
+.ref-group {
+    margin-top: 2em;
+}
+
+/* Visual References: use the full page width */
+#main.refs-main {
+    max-width: none !important;
+    width: 100%;
+    padding-left: 4em;
+    padding-right: 4em;
+}
+@media screen and (max-width: 980px) {
+    #main.refs-main {
+        padding-left: 2em;
+        padding-right: 2em;
+    }
+}
+
+/* Credit and copyright lines under each reference */
+.ref-credit {
+    font-size: 0.75em;
+    line-height: 1.6em;
+    color: #999;
+    margin-top: -0.5em;
+}
+.ref-note {
+    font-size: 0.75em;
+    font-style: italic;
+    color: #999;
+    border-top: solid 1px #efefef;
+    padding-top: 1.5em;
+    margin-top: 2em;
+}
